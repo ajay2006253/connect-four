@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Connect Four Premium</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<canvas id="confetti"></canvas>
+
+<body>
+
+<!-- LANDING -->
+<div class="screen active" id="landing">
+  <h1 class="title">CONNECT FOUR</h1>
+  <button class="btn primary" onclick="openMode()">▶ Play Now</button>
+</div>
+
+<!-- MODE -->
+<div class="screen" id="mode">
+  <h2>Select Mode</h2>
+  <button class="btn secondary" onclick="startGame('friend')">👥 Friend Mode</button>
+  <button class="btn secondary" onclick="startGame('ai')">🤖 AI Mode</button>
+  <button class="btn ghost" onclick="goHome()">⬅ Back</button>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="game">
+  <div class="top-bar">
+    <span id="turnText"></span>
+    <button class="btn small ghost" onclick="quitGame()">Quit</button>
+  </div>
+  <div id="board" class="board"></div>
+</div>
+
+<div class="screen" id="result">
+  <div class="result-card">
+    <h2 id="resultText"></h2>
+    <button class="btn primary" onclick="retry()">🔁 Retry</button>
+    <button class="btn ghost" onclick="goHome()">🏠 Home</button>
+  </div>
+</div>
+
+<select id="theme" onchange="setTheme(this.value)">
+  <option value="default">🌑 Dark</option>
+  <option value="blue">🔵 Ocean</option>
+  <option value="purple">🟣 Neon</option>
+</select>
+
+
+<script src="script.js"></script>
+</body>
+</html>
